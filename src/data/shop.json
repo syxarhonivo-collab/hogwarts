@@ -1,0 +1,11 @@
+[
+{"id":"wand","title":"Палочка","required":true,"items":[{"id":"w","name":"Палочка от Олливандера","price":7}]},
+{"id":"cauldron","title":"Котёл","required":true,"items":[{"id":"c1","name":"Подержанный оловянный","price":4,"note":"Греет неравномерно","brew":-1},{"id":"c2","name":"Новый оловянный №2","price":8},{"id":"c3","name":"Толстостенный медный","price":20,"note":"Держит температуру","brew":1}]},
+{"id":"scales","title":"Весы","required":true,"items":[{"id":"s1","name":"Старые с разновесами","price":2,"note":"Слегка врут","brew":-1},{"id":"s2","name":"Латунные","price":6,"brew":1}]},
+{"id":"phials","title":"Фиалы","required":true,"items":[{"id":"f1","name":"Стеклянные","price":1},{"id":"f2","name":"Хрустальные","price":5}]},
+{"id":"quill","title":"Перья","required":true,"items":[{"id":"q1","name":"Гусиные","price":0.5},{"id":"q2","name":"Орлиное","price":3}]},
+{"id":"parchment","title":"Пергамент","required":true,"items":[{"id":"p1","name":"Обрезки свитков","price":1},{"id":"p2","name":"Плотные свитки","price":3}]},
+{"id":"books","title":"Учебники","required":true,"items":[{"id":"b1","name":"Комплект с чужими пометками","price":8,"note":"Пометки не всегда верны"},{"id":"b2","name":"Новый комплект","price":15}]},
+{"id":"extra","title":"Дополнительный справочник","items":[{"id":"e1","name":"Спутник травника","price":6,"herb":1},{"id":"e2","name":"Редкий трактат о зельях","price":35,"brew":2,"rich":true}]},
+{"id":"pet","title":"Питомец","items":[{"id":"t1","name":"Жаба","price":3},{"id":"t2","name":"Кошка","price":8},{"id":"t3","name":"Сова","price":15,"note":"Носит письма"}]}
+]
