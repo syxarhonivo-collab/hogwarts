@@ -22,13 +22,14 @@ export function Story({ game, set }) {
   const known = [...(game.known || []), ...(more ? [] : node.learn || [])]
   const name = known.includes(node.who) ? story.names[node.who] : story.alias[node.who]
   if (!game.hero.g) return <><h2>Кто едет в Хогвартс?</h2><GenderPick game={game} set={set} /></>
-  const go = ([, target, min, trust = {}, , cost = 0]) => {
+  const go = ([, target, min, trust = {}, , cost = 0, ach]) => {
     const to = target === 'cart' && seen.includes('cart') ? 'corridor' : target
     const next = { ...game.trust }
     for (const k in trust) next[k] = (next[k] || 0) + trust[k]
     const who = story.nodes[to].who
     if (who) next[who] ??= 0
-    set({ known: [...(game.known || []), ...(node.learn || [])], scene: to, clock: to === "train" ? Math.max(game.clock + min, 660) : game.clock + min, trust: next, money: game.money - cost, seen: HUBS.includes(to) || to === 'cart' ? [...seen, to] : seen })
+    const got = ach && !(game.ach || []).includes(ach)
+    set({ toast: got ? ach : null, ach: got ? [...(game.ach || []), ach] : game.ach || [], known: [...(game.known || []), ...(node.learn || [])], scene: to, clock: to === "train" ? Math.max(game.clock + min, 660) : game.clock + min, trust: next, money: game.money - cost, seen: HUBS.includes(to) || to === 'cart' ? [...seen, to] : seen })
     window.scrollTo(0, 0)
   }
   return <div key={id} className="unfold">
@@ -42,9 +43,10 @@ export function Story({ game, set }) {
       <div className="flex-1"><h3>{name}</h3>{lines.slice(0, n + 1).map(l => <p key={l}>«{g(l)}»</p>)}
         {more && <button className="plate text-center" onClick={() => setPos({ id, n: n + 1 })}>Слушать дальше</button>}</div>
     </div>}
+    {game.toast && <div className="ticket text-center mt-5"><b>✦ Достижение: {story.ach[game.toast][0]} ✦</b><p>{story.ach[game.toast][1]}</p></div>}
     <div className="grid gap-3 mt-6">{!more && node.c.filter(c => !(HUBS.includes(c[1]) && seen.includes(c[1])) && (!c[4] || c[4].includes(game.profile.origin))).map(c =>
       <button key={c[0]} className="plate" disabled={(c[5] || 0) > game.money} onClick={() => go(c)}>{g(c[0])}</button>)}</div>
-    {!more && !node.c.length && <button className="plate mt-4 text-center" onClick={() => set({ scene: 'start', clock: 635, trust: {}, seen: [], known: [] })}>Пройти дорогу заново с другими выборами</button>}
+    {!more && !node.c.length && <button className="plate mt-4 text-center" onClick={() => set({ scene: 'start', clock: 635, trust: {}, seen: [], known: [], toast: null })}>Пройти дорогу заново с другими выборами</button>}
   </div>
 }
 
@@ -60,6 +62,9 @@ export function Journal({ game }) {
     <p>Галлеоны: {money ?? (Object.keys(game.cart).length ? 'см. список покупок' : quiz.origins[game.profile.origin].budget)}</p>
     <details><summary className="cursor-pointer">Знакомые</summary>
       {Object.keys(trust).length ? Object.entries(trust).map(([k, v]) => <p key={k}>{(game.known || []).includes(k) ? story.names[k] : story.alias[k]}: {mood(v)}</p>) : <p>Пока никого.</p>}
+    </details>
+    <details><summary className="cursor-pointer">Достижения</summary>
+      {game.ach?.length ? game.ach.map(k => <p key={k}><b>{story.ach[k][0]}.</b> {story.ach[k][1]}</p>) : <p>Пока пусто.</p>}
     </details>
     <p>Расписание уроков появится, когда начнётся учёба.</p>
   </details>
