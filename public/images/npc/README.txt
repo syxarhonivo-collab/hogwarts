@@ -1,1 +1,1 @@
-Сюда кладите картинки: molly.png fred.png ron.png harry.png hermione.png neville.png draco.png guard.png witch.png
+Картинки (вертикальные, примерно 3:4): molly ron harry hermione neville susan hannah dean seamus lee witch hagrid (.png)
