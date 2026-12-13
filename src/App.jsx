@@ -2,6 +2,7 @@ import { useState } from 'react'
 import quiz from './data/quiz.json'
 import places from './data/shop.json'
 import { useGame, initial } from './state.js'
+import { Atmosphere, Ticket } from './Atmosphere.jsx'
 import { Story, Journal, GenderPick } from './Story.jsx'
 
 const WOOD = { дуб: 'Дуб выбирает стойких и верных. Такая палочка не любит, когда хозяин колеблется.', ива: 'Ива тянется к тем, в ком есть скрытый дар, и хороша в исцеляющих чарах.', остролист: 'Остролист считают оберегом. Он помогает тем, кому приходится бороться с собственной вспыльчивостью.', ясень: 'Ясень привязывается к одному хозяину и неохотно служит чужим.' }
@@ -143,6 +144,7 @@ export default function App() {
   const [game, set] = useGame()
   const props = { game, set }
   return <div data-plain={game.plain} className="min-h-screen p-3 sm:p-8">
+    <Atmosphere />
     <Journal game={game} />
     <div className={'lace mx-auto ' + (game.step === 'shop' ? 'max-w-5xl' : 'max-w-2xl')}>
       <main className="sheet p-6 sm:p-12"><Corners />
@@ -157,7 +159,7 @@ export default function App() {
           <ul><li>❧ Волшебная палочка</li>{all.map(c => c.items.find(i => i[0] === game.cart[c.id])).filter(Boolean).map(i => <li key={i[0]}>❧ {i[1]}</li>)}{quiz.origins[game.profile.origin].relic && <li>❧ {quiz.origins[game.profile.origin].relic}</li>}</ul>
           <p>Осталось: {game.money} гал.</p>
           <button className="plate text-center" onClick={() => set({ step: 'story' })}>Первое сентября: на вокзал</button></>}
-        {game.step === 'story' && <Story {...props} />}
+        {game.step === 'story' && <><Ticket game={game} /><Story {...props} /></>}
         <Settings {...props} />
       </main>
     </div>

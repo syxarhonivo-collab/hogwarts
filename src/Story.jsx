@@ -28,7 +28,7 @@ export function Story({ game, set }) {
     for (const k in trust) next[k] = (next[k] || 0) + trust[k]
     const who = story.nodes[to].who
     if (who) next[who] ??= 0
-    set({ known: [...(game.known || []), ...(node.learn || [])], scene: to, clock: game.clock + min, trust: next, money: game.money - cost, seen: HUBS.includes(to) || to === 'cart' ? [...seen, to] : seen })
+    set({ known: [...(game.known || []), ...(node.learn || [])], scene: to, clock: to === "train" ? Math.max(game.clock + min, 660) : game.clock + min, trust: next, money: game.money - cost, seen: HUBS.includes(to) || to === 'cart' ? [...seen, to] : seen })
     window.scrollTo(0, 0)
   }
   return <div key={id} className="unfold">
