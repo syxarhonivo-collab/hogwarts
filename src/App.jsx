@@ -2,7 +2,7 @@ import { useState } from 'react'
 import quiz from './data/quiz.json'
 import places from './data/shop.json'
 import { useGame, initial } from './state.js'
-import { Story, Journal } from './Story.jsx'
+import { Story, Journal, GenderPick } from './Story.jsx'
 
 const WOOD = { дуб: 'Дуб выбирает стойких и верных. Такая палочка не любит, когда хозяин колеблется.', ива: 'Ива тянется к тем, в ком есть скрытый дар, и хороша в исцеляющих чарах.', остролист: 'Остролист считают оберегом. Он помогает тем, кому приходится бороться с собственной вспыльчивостью.', ясень: 'Ясень привязывается к одному хозяину и неохотно служит чужим.' }
 const CORE = { 'сердечная жила дракона': 'Жила дракона даёт мощь и быстро учится, но бывает своенравной.', 'перо феникса': 'Перо феникса встречается реже прочих. Оно разборчиво и порой действует по своему разумению.', 'волос единорога': 'Волос единорога даёт самое ровное и послушное волшебство.' }
@@ -54,9 +54,10 @@ function Create({ game, set }) {
   const h = game.hero
   return <>
     <h1>Расскажите о себе</h1>
+    <GenderPick game={game} set={set} />
     {[['name', 'Имя'], ['surname', 'Фамилия'], ['look', 'Внешность и приметы']].map(([k, label]) => <label key={k} className="block mt-4">{label}
       <input className="field" value={h[k]} maxLength={k === 'look' ? 200 : 30} onChange={e => set({ hero: { ...h, [k]: e.target.value } })} /></label>)}
-    <button className="plate mt-6 text-center" disabled={!h.name.trim() || !h.surname.trim()} onClick={() => set({ step: 'quiz' })}>Дальше</button>
+    <button className="plate mt-6 text-center" disabled={!h.g || !h.name.trim() || !h.surname.trim()} onClick={() => set({ step: 'quiz' })}>Дальше</button>
   </>
 }
 
