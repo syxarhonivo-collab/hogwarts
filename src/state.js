@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-const KEY = 'hogwarts-sim'
-export const initial = { v: 1, step: 'create', hero: { name: '', surname: '', look: '' }, answers: [], profile: null, cart: {}, money: 0, inventory: [], plain: false }
+const KEY = 'hogwarts-sim-2'
+export const initial = { step: 'envelope', hero: { name: '', surname: '', look: '' }, answers: [], profile: null, cart: {}, place: null, money: 0, plain: false }
 export function useGame() {
   const [game, setGame] = useState(() => {
     try { return { ...initial, ...JSON.parse(localStorage.getItem(KEY)) } } catch { return initial }
