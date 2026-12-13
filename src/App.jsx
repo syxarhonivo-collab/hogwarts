@@ -2,6 +2,7 @@ import { useState } from 'react'
 import quiz from './data/quiz.json'
 import places from './data/shop.json'
 import { useGame, initial } from './state.js'
+import { Story, Journal } from './Story.jsx'
 
 const WOOD = { дуб: 'Дуб выбирает стойких и верных. Такая палочка не любит, когда хозяин колеблется.', ива: 'Ива тянется к тем, в ком есть скрытый дар, и хороша в исцеляющих чарах.', остролист: 'Остролист считают оберегом. Он помогает тем, кому приходится бороться с собственной вспыльчивостью.', ясень: 'Ясень привязывается к одному хозяину и неохотно служит чужим.' }
 const CORE = { 'сердечная жила дракона': 'Жила дракона даёт мощь и быстро учится, но бывает своенравной.', 'перо феникса': 'Перо феникса встречается реже прочих. Оно разборчиво и порой действует по своему разумению.', 'волос единорога': 'Волос единорога даёт самое ровное и послушное волшебство.' }
@@ -75,9 +76,9 @@ function Quiz({ game, set }) {
 function Card({ game }) {
   const p = game.profile, o = quiz.origins[p.origin]
   return <>
-    <div className="seal">{quiz.houses[p.house][0]}</div>
+    <div className="seal">{game.hero.surname[0]}</div>
     <h1>{game.hero.name} {game.hero.surname}</h1>
-    <h3>{quiz.houses[p.house]}. {o.title}</h3>
+    <h3>{o.title}</h3>
     <p>{o.family}</p><p>{o.arrival}</p>
     {game.hero.look && <p>Приметы: {game.hero.look}</p>}
     <p>Характер: {p.traits.join(', ')}.</p>
@@ -128,8 +129,11 @@ function Shop({ game, set }) {
 
 function Settings({ game, set }) {
   const [sure, setSure] = useState(false)
+  const [key, setKey] = useState(() => { try { return localStorage.getItem('hogwarts-api-key') || '' } catch { return '' } })
   return <details className="mt-8"><summary className="cursor-pointer">Настройки</summary>
     <label className="block my-3"><input type="checkbox" checked={game.plain} onChange={e => set({ plain: e.target.checked })} /> Читаемый шрифт</label>
+    <label className="block my-3">Свой API-ключ (необязательно)
+      <input className="field" type="password" autoComplete="off" value={key} onChange={e => { setKey(e.target.value); try { localStorage.setItem('hogwarts-api-key', e.target.value) } catch {} }} /></label>
     <button className="plate" onClick={() => { if (sure) set(initial); setSure(!sure) }}>{sure ? 'Нажмите ещё раз, чтобы стереть всё' : 'Начать заново'}</button>
   </details>
 }
@@ -137,7 +141,8 @@ function Settings({ game, set }) {
 export default function App() {
   const [game, set] = useGame()
   const props = { game, set }
-  return <div data-house={game.profile?.house} data-plain={game.plain} className="min-h-screen p-3 sm:p-8">
+  return <div data-plain={game.plain} className="min-h-screen p-3 sm:p-8">
+    <Journal game={game} />
     <div className={'lace mx-auto ' + (game.step === 'shop' ? 'max-w-5xl' : 'max-w-2xl')}>
       <main className="sheet p-6 sm:p-12"><Corners />
         {game.step === 'envelope' && <Envelope set={set} />}
@@ -149,7 +154,9 @@ export default function App() {
         {game.step === 'ready' && <><Card game={game} />
           <h2>Ваш сундук</h2>
           <ul><li>❧ Волшебная палочка</li>{all.map(c => c.items.find(i => i[0] === game.cart[c.id])).filter(Boolean).map(i => <li key={i[0]}>❧ {i[1]}</li>)}{quiz.origins[game.profile.origin].relic && <li>❧ {quiz.origins[game.profile.origin].relic}</li>}</ul>
-          <p>Осталось: {game.money} гал.</p></>}
+          <p>Осталось: {game.money} гал.</p>
+          <button className="plate text-center" onClick={() => set({ step: 'story' })}>Первое сентября: на вокзал</button></>}
+        {game.step === 'story' && <Story {...props} />}
         <Settings {...props} />
       </main>
     </div>
