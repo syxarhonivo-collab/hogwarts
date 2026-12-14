@@ -31,3 +31,13 @@ h1::after{content:"── ✦ ──";display:block;color:#9a7430;font-size:1rem
 [data-plain=true] *{font-family:Literata,serif;text-shadow:none}[data-plain=true]{font-size:18px}
 [data-plain=true] .sheet,[data-plain=true] .plate:not([aria-pressed=true]){background:#fff}
 [data-plain=true] .fog,[data-plain=true] .spark{display:none}
+
+[data-house=g]{--glow:#d8452f;--wax:#7a1d14}[data-house=s]{--glow:#3fae74;--wax:#1d4a33}
+[data-house=r]{--glow:#5585e0;--wax:#1f3563}[data-house=h]{--glow:#f0c23c;--wax:#6b4c0c}
+[data-house] .lace{box-shadow:0 0 70px var(--glow),0 20px 50px #000c;border-color:var(--glow)}
+[data-house] .plate[aria-pressed=true]{background:var(--wax)}
+.sky{position:fixed;inset:0;pointer-events:none;background:radial-gradient(1px 1px at 20px 30px,#fff,transparent),radial-gradient(1.5px 1.5px at 90px 110px,#cfe0ff,transparent),linear-gradient(#0b1230ee,#0b123000 65%);background-size:130px 150px,170px 190px,100% 100%}
+.candle{position:fixed;z-index:5;pointer-events:none;width:5px;height:26px;background:#efe2bd;border-radius:2px;animation:bob 5s ease-in-out infinite alternate}
+.candle::before{content:"";position:absolute;left:-2px;top:-13px;width:9px;height:13px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:#ffd479;box-shadow:0 0 16px 7px #f4a93b88}
+@keyframes bob{to{translate:0 14px}}
+[data-plain=true] .sky,[data-plain=true] .candle{display:none}

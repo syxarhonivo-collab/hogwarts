@@ -143,8 +143,8 @@ function Settings({ game, set }) {
 export default function App() {
   const [game, set] = useGame()
   const props = { game, set }
-  return <div data-plain={game.plain} className="min-h-screen p-3 sm:p-8">
-    <Atmosphere />
+  return <div data-plain={game.plain} data-house={game.house} className="min-h-screen p-3 sm:p-8">
+    <Atmosphere hall={game.step === 'story' && /^(sort|g\d|r\d|h\d|s\d|speech)/.test(game.scene)} />
     <Journal game={game} />
     <div className={'lace mx-auto ' + (game.step === 'shop' ? 'max-w-5xl' : 'max-w-2xl')}>
       <main className="sheet p-6 sm:p-12"><Corners />
